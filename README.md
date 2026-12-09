@@ -17,7 +17,9 @@
 - **评分规则**：关键词全中 2 分、命中一半 1 分；格式标记全含 1 分
 
 ## 结果
+
 ![评测页面](screenshot-1.png)
+
 | 版本 | 关键词分 | 格式合规率 | 平均 token | 综合分 |
 |---|---|---|---|---|
 | v1 基线 | 1.30 | 不适用 | 179.2 | 1.30 |
@@ -41,23 +43,3 @@ $env:DEEPSEEK_API_KEY="sk-你的key"
 python main.py          # 10 题 × 3 版本，结果写入 results/raw.jsonl
 python score2.py        # 命令行打印分数表
 streamlit run app.py    # 打开可视化页面
-```
-
-## 已知局限
-
-- 关键词评分对同义表达不敏感，需要人工复核 badcase
-- 题集只有 10 条，统计意义有限
-- 单次运行受模型随机性影响，建议跑 2~3 次取平均
-
-## 目录结构
-
-```
-promptlab/
-├── main.py          # 批量调用，写入 results/raw.jsonl，支持断点续跑
-├── score2.py        # 命令行打分与 badcase 导出
-├── scoring.py       # 评分规则（唯一来源，页面与脚本共用）
-├── app.py           # Streamlit 可视化
-├── data/questions.txt
-├── prompts/v1.txt v2.txt v3.txt
-└── results/
-```
